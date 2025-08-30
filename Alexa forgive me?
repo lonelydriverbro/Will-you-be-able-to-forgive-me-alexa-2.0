@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgive Me Alexa ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Peonies -->
+  <div id="bgFlowers">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Peony_bloom.jpg/320px-Peony_bloom.jpg" alt="Peony">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Peony_bloom.jpg/320px-Peony_bloom.jpg" alt="Peony">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Peony_bloom.jpg/320px-Peony_bloom.jpg" alt="Peony">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Peony_bloom.jpg/320px-Peony_bloom.jpg" alt="Peony">
+  </div>
+
+  <!-- Kitties -->
+  <div id="kittyContainer">
+    <img src="https://placekitten.com/120/120" alt="Kitty">
+    <img src="https://placekitten.com/130/130" alt="Kitty">
+    <img src="https://placekitten.com/140/140" alt="Kitty">
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <h1>Forgive Me, Alexa 💔</h1>
+    <p>I know I hurt you, and I’m truly sorry. You mean so much to me.<br>
+       I hope you can forgive me 💙</p>
+    <p>Will you forgive me?</p>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <!-- Final message -->
+  <div id="finalMessage">
+    I really appreciate you forgiving me Alexa 💖<br>
+    I know it's a lot to take in at once, so just take it at your pace.<br>
+    Thank you so very much for this wonderful opportunity 🌸<br>
+    I pinky promise you with two cherries on top 🍒🍒<br>
+    that it's going to be better from now on 😼🤑🌷
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: pink;
+  overflow: hidden;
+  margin: 0;
+  height: 100vh;
+  transition: background-color 2s ease;
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0px 8px 25px rgba(255,105,180,0.5);
+  border: 5px solid pink;
+  max-width: 500px;
+  text-align: center;
+  z-index: 10;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+h1 { color: #e75480; font-size: 2.4em; }
+p { font-size: 1.1em; margin-bottom: 20px; color: #444; }
+button {
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ff69b4;
+  color: white;
+  transition: 0.3s;
+}
+button:hover { background: #e75480; }
+
+/* Final message */
+#finalMessage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.6em;
+  max-width: 80%;
+  background: linear-gradient(45deg, hotpink, deeppink, pink, lightgreen, white);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255,105,180,0.8);
+  display: none;
+  z-index: 999;
+  white-space: normal;
+}
+
+/* Peonies */
+#bgFlowers img {
+  position: fixed;
+  width: 120px;
+  z-index: 1;
+  opacity: 0.8;
+  animation: floatyDriftTilt 16s ease-in-out infinite,
+             dreamyShimmerFade 26s ease-in-out infinite;
+}
+#bgFlowers img:nth-child(1) { top:10px; left:10px; animation-delay:2s,0s; }
+#bgFlowers img:nth-child(2) { top:10px; right:10px; animation-delay:4s,5s; }
+#bgFlowers img:nth-child(3) { bottom:10px; left:10px; animation-delay:6s,10s; }
+#bgFlowers img:nth-child(4) { bottom:10px; right:10px; animation-delay:8s,15s; }
+
+/* Kitties */
+#kittyContainer img {
+  position: fixed;
+  width: 120px;
+  z-index: 1;
+  opacity: 0.8;
+  animation: floatyDriftTilt 16s ease-in-out infinite,
+             dreamyShimmerFade 26s ease-in-out infinite;
+}
+#kittyContainer img:nth-child(1) { top:20%; left:10%; animation-delay:3s,0s; }
+#kittyContainer img:nth-child(2) { top:50%; left:70%; animation-delay:10s,8s; }
+#kittyContainer img:nth-child(3) { top:70%; left:40%; animation-delay:18s,15s; }
+
+/* Animations */
+@keyframes floatyDriftTilt {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(30px,-20px) rotate(3deg); }
+  50% { transform: translate(0,-40px) rotate(0deg); }
+  75% { transform: translate(-30px,-20px) rotate(-3deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes dreamyShimmerFade {
+  0%,100% { opacity:0; }
+  20%,80% { opacity:1; }
+}
+
+/* Tiny sparkles */
+.sparkleTiny {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: pink;
+  opacity: 0.8;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px hotpink);
+  animation: driftShimmer 8s linear infinite;
+}
+@keyframes driftShimmer {
+  0% { transform: translate(var(--startX,0vw),var(--startY,0vh)) scale(0.5); opacity:0.7; }
+  50% { transform: translate(calc(var(--startX,0vw)+var(--driftX,10vw)), calc(var(--startY,0vh)+var(--driftY,10vh))) scale(1); opacity:1; }
+  100% { transform: translate(calc(var(--startX,0vw)+var(--driftX,20vw)), calc(var(--startY,0vh)+var(--driftY,20vh))) scale(0.5); opacity:0; }
+}const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const finalMessage = document.getElementById("finalMessage");
+const body = document.body;
+
+// NO button messages sequence
+const noMessages = [
+  "Too late, you already forgave me 😏💖",
+  "Nice try Alexa, but it’s still a YES 💕",
+  "Stop clicking no, you love me 😌",
+  "Okay okay... but seriously, you forgive me right? 🥺",
+  "Hehe, nice try but nope! 😏💖",
+  "You can’t escape love 💘",
+  "ERROR, this button doesn't work",
+  "If you keep pressing the no button it's gonna blow up 😱",
+  "WHY ARE YOU KEEP PRESSING IT???",
+  "Erm do you have a death wish or something?😭",
+  "alright chill, that's enough pressing the no option, it's actually going to stop working if you keep pressing it smh smh dummy",
+  "... ARE YOU NOT LISTENING TO MEE OR SOMETHING? Well ik your blind, so maybe you cant see this all too well, this you fr ☝️🤓",
+  "IM WARNING YOU IT'S ACTUALLY GONNA STOP WORKING NOW",
+  "THAT WAS THE LAST CHANCE TO PRESS THE NO OPTION, IT WILL NOW DISAPPEAR FOREVER. MWHAHAHAHAHAHA. I TOLD YOU SO.",
+  "HA, just kidding, you walked the prank 🤑! It's still there, or is it? dun dunn dunnnnn 😱",
+  "I warned you. But you wouldn't listen to me. THINK ALEXA THINK‼️ You kept pressing the no option so much it opened a rift in the space and time itself and the only way to fix it before all the different multiverses die is to forgive me and press yes, you have to do it Alexa before its too late for everyone 😢",
+  "‼️‼️‼️‼️BOOOOOOOOOOOOOOOOOOOOM‼️‼️‼️‼️‼️ EVERYTHING IS GETTING DESTROYED. NOOOOOOOOOOO HOW COULDD YOUUUUUUUUUUUU 😭😭, NOWW WHO WILL SAVE ALL OF US NOW⁉️⁉️ wait... is.. that... ??",
+  "Bruh, ain't no way you actually pressed it again 😑",
+  "ERROR‼️ ERROR‼️ ERROR‼️ Space and Time has been reset by the YES option's marvelous power‼️"
+];
+
+let noIndex = 0;
+
+// NO button click
+noBtn.addEventListener("click", () => {
+  alert(noMessages[noIndex]);
+  noIndex = (noIndex + 1) % noMessages.length;
+});
+
+// YES button click
+yesBtn.addEventListener("click", () => {
+  // Fade background to black
+  body.style.transition = "background-color 2s ease";
+  body.style.backgroundColor = "black";
+
+  // Hide card
+  document.querySelector(".card").style.display = "none";
+
+  // Show final message
+  finalMessage.style.display = "block";
+  finalMessage.style.fontSize = "3em";
+
+  // Sparkles around final message
+  for (let i = 0; i < 50; i++) {
+    setTimeout(createSparkle, i * 100);
+  }
+  setInterval(createSparkle, 500);
+});
+
+// Tiny sparkle function
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkleTiny";
+  sparkle.style.setProperty("--startX", Math.random()*100+"vw");
+  sparkle.style.setProperty("--startY", Math.random()*100+"vh");
+  sparkle.style.setProperty("--driftX", (Math.random()*20-10)+"vw");
+  sparkle.style.setProperty("--driftY", (Math.random()*20-10)+"vh");
+  document.body.appendChild(sparkle);
+  setTimeout(()=>sparkle.remove(),8000);
+}
+
+// Kitty GIFs floating
+const kittyContainer = document.getElementById("kittyContainer");
+const kittyImages = [
+  "https://placekitten.com/g/120/120",
+  "https://placekitten.com/g/130/130",
+  "https://placekitten.com/g/140/140"
+];
+kittyImages.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  img.style.position = "fixed";
+  img.style.width = "120px";
+  img.style.zIndex = "1";
+  img.style.opacity = "0.8";
+  kittyContainer.appendChild(img);
+});
+
+// Background music
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+bgMusic.play();
